@@ -37,12 +37,12 @@ It helps identify bottlenecks, optimize performance, monitor trends, and detect 
 */
 
 CREATE OR ALTER PROCEDURE bronze.load_bronze AS   
-BEGIN                                                                -- ## Step 2: create stored procedure
+BEGIN                                                                                                         -- Step 2: create stored procedure
     
-    DECLARE @start_time DATETIME, @end_time DATETIME, @batch_start_time DATETIME, @batch_end_time DATETIME;  -- ##### Step 5: Track ETL Duration (DECLARE start & end time)
-    BEGIN TRY                                                                                                -- #### Step 4: Track error handling
-          SET @batch_start_time = GETDATE();                                                               -- (Use start and end time) on step 5
-          PRINT '================================================';                                        -- Step 3: ### Improve readability
+    DECLARE @start_time DATETIME, @end_time DATETIME, @batch_start_time DATETIME, @batch_end_time DATETIME;   -- Step 5: Track ETL Duration (DECLARE start, end, batch start and batch end time)
+    BEGIN TRY                                                                                                 -- Step 4: Track error handling
+          SET @batch_start_time = GETDATE();                                                                  
+          PRINT '================================================';                                           -- Step 3: Improve readability
 	        PRINT 'Loading Bronze Layer';
 	        PRINT '================================================';
 
@@ -50,7 +50,7 @@ BEGIN                                                                -- ## Step 
 	        PRINT 'Loading CRM Tables';
 	        PRINT '------------------------------------------------';
 
-            TRUNCATE TABLE bronze.crm_cust_info;                                                             -- # Step 1: Inserting our dataset using bulk insert
+            TRUNCATE TABLE bronze.crm_cust_info;                                                               -- Step 1: Inserting our dataset using bulk insert
 
             -- Table 1
             SET @start_time = GETDATE();
