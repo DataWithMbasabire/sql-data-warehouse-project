@@ -14,6 +14,9 @@ WARNING:
     and ensure you have proper backups before running this script.
 */
 
+USE master;
+    GO
+        
 -- Drop and recreate the 'DataWarehouse' database if it exists
 
 IF EXISTS (SELECT 1 FROM sys.databases WHERE name = 'DataWarehouse')
@@ -25,12 +28,12 @@ GO
 
 
 -- Create 'DataWarehouse' database
-
+    
 CREATE DATABASE DataWarehouse;
 GO
 
 -- Switch to our created database
-
+    
 USE DataWarehouse;
 
 -- Create our schemas
