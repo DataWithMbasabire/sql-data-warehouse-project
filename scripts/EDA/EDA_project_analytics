@@ -1,0 +1,349 @@
+------------------------------------------------------
+-- EXPLORATORY DATA ANALYSIS (DATABASE EXPLORATION)
+------------------------------------------------------
+
+-- Explore all objects (tables) in the database
+SELECT *
+FROM INFORMATION_SCHEMA.TABLES;
+
+-- Explore all columns in a specific table
+SELECT *
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = 'dim_customers';
+
+------------------------------------------------------
+-- EXPLORATORY DATA ANALYSIS (DIMENSION EXPLORATION)
+------------------------------------------------------
+
+-- Explore all countries our customers come from
+SELECT DISTINCT
+country
+FROM gold.dim_customers;
+
+
+-- Explore all product categories 'THE MAJOR DIVISION'
+SELECT DISTINCT
+category,
+subcategory,
+product_name
+FROM gold.dim_products
+ORDER BY 1,2,3;
+
+-------------------------------------------------------
+-- EXPLORATORY DATA ANALYSIS (DATE EXPLORATION)
+-------------------------------------------------------
+
+-- Find the date of the first and last order
+SELECT
+    MIN(order_date) AS first_order_date,
+    MAX(order_date) AS last_order_date
+FROM gold.fact_sales;
+
+
+-- How many years, months, and days of sales are available
+SELECT
+    MIN(order_date) AS first_order_date,
+    MAX(order_date) AS last_order_date,
+    DATEDIFF(year, MIN(order_date), MAX(order_date)) AS order_range_year,
+    DATEDIFF(month, MIN(order_date), MAX(order_date)) AS order_range_month,
+    DATEDIFF(day, MIN(order_date), MAX(order_date)) AS order_range_day
+FROM gold.fact_sales;
+
+
+-- Find the youngest and oldest customerS
+SELECT 
+MIN(birthdate) AS oldest,
+MAX(birthdate) AS youngest,
+DATEDIFF(year, MIN(birthdate), GETDATE()) AS oldest_age,
+DATEDIFF(year, MAX(birthdate), GETDATE()) AS youngest_age
+FROM gold.dim_customers;
+
+-----------------------------------------------------------
+    -- EXPLORATORY DATA ANALYSIS (MEASURES EXPLORATION)
+-----------------------------------------------------------
+
+-- Find the Total Sales
+SELECT 
+SUM(sales_amount) AS total_sales
+FROM gold.fact_sales;
+
+
+-- Find how many items are sold
+SELECT 
+SUM(quantity) AS sold_items
+FROM gold.fact_sales;
+
+
+-- Find the average selling price
+SELECT 
+AVG(price) AS avg_price
+FROM gold.fact_sales;
+
+
+-- Find the Total number of Orders
+-- WHEN USING COUNT FUNCTION, YOU HAVE TO COMPARE THE RESULTS BEFORE AND AFTER USING DISTINCT
+SELECT 
+COUNT(order_number) AS total_orders -- Total number of orders including duplicates (NOT ANSWER)
+FROM gold.fact_sales;
+
+SELECT 
+COUNT(DISTINCT order_number) AS total_orders -- Total number of orders without duplicates (ANSWER)
+FROM gold.fact_sales;
+
+
+-- Find the total number of products
+SELECT 
+COUNT(DISTINCT product_key) AS total_number_products  -- Total number of products 
+FROM gold.dim_products;
+
+
+-- Find the total number of customers
+SELECT 
+COUNT(DISTINCT customer_key) AS total_customers,   -- Total number of customers
+FROM gold.dim_customers;
+
+
+-- Find the total number of customers that has placed an order
+SELECT 
+COUNT(DISTINCT customer_key) AS total_customers   -- Total number of customers that placed an order 
+FROM gold.fact_sales;
+
+------------------------------------------------------------------
+-- GENERATE A REPORT THAT SHOWS ALL KEY METRICS OF THE BUSINESS
+------------------------------------------------------------------
+SELECT 'Total Sales' AS measure_name, SUM(sales_amount) AS measure_value FROM gold.fact_sales
+UNION ALL
+SELECT 'Total Sold Items' AS measure_name, SUM(quantity) AS measure_value FROM gold.fact_sales
+UNION ALL
+SELECT 'Average Price' AS metric, AVG(price) AS value FROM gold.fact_sales
+UNION ALL
+SELECT 'Total Number of Orders' AS metric, COUNT(DISTINCT order_number) AS value FROM gold.fact_sales
+UNION ALL
+SELECT 'Total Number of Products' AS metric, COUNT(product_name) AS value FROM gold.dim_products
+UNION ALL
+SELECT 'Total Number of Customers' AS metric, COUNT(customer_key) AS value FROM gold.dim_customers;
+
+
+---------------------------------------------------------------
+               -- MAGNITUDE ANALYSIS
+---------------------------------------------------------------
+
+-- Find the total number of customers and rank them by country 
+SELECT 
+COUNT(DISTINCT customer_key) AS total_customers,   -- Total number of customers 
+country,
+RANK() OVER(ORDER BY COUNT(DISTINCT customer_key) DESC) AS customer_rank_by_country
+FROM gold.dim_customers
+GROUP BY country;
+
+
+-- Total Quantity By Category
+SELECT 
+    SUM(quantity) AS total_quantity
+FROM gold.fact_sales
+GROUP BY product_key;
+
+
+-- Find the total number of customers by gender
+SELECT 
+gender,
+COUNT(DISTINCT customer_key) AS total_customers   -- Total number of customers 
+FROM gold.dim_customers
+GROUP BY gender
+ORDER BY total_customers DESC;
+
+
+-- Find total products by category
+SELECT 
+category,
+COUNT(DISTINCT product_key) AS total_number_products  -- Total number of products 
+FROM gold.dim_products
+GROUP BY category
+ORDER BY total_number_products DESC;
+
+
+-- Average Cost By category
+SELECT
+    category,
+    AVG(cost) AS average_cost
+FROM gold.dim_products
+GROUP BY category
+ORDER BY average_cost DESC;
+
+
+-- Average Price By Product
+SELECT
+    product_key,
+    AVG(price) AS average_price
+FROM gold.fact_sales
+GROUP BY product_key;
+
+
+-- What is the total revenues generated by each category
+SELECT
+    p.category,
+    SUM(s.sales_amount) AS Total_revenues
+FROM gold.fact_sales s
+LEFT JOIN gold.dim_products p
+ON s.product_key = p.product_key
+GROUP BY p.category
+ORDER BY Total_revenues DESC;
+
+
+-- What is the total revenues generated by each customer
+SELECT
+    c.customer_key,
+    c.first_name,
+    c.last_name,
+    SUM(s.sales_amount) AS Total_revenues
+FROM gold.fact_sales s
+LEFT JOIN gold.dim_customers c
+ON s.customer_key = c.customer_key
+GROUP BY c.customer_key, c.first_name, c.last_name
+ORDER BY Total_revenues DESC;
+
+
+-- What is the distribution of sold items across countries?
+SELECT 
+    c.country,
+    SUM(s.quantity) AS total_sold_items
+FROM gold.fact_sales s
+LEFT JOIN gold.dim_customers c
+    ON c.customer_key = s.customer_key
+GROUP BY 
+    c.country
+ORDER BY 
+    total_sold_items DESC;
+
+-- Low Cardinality Dimension: Are dimension with few unique values (e.g. Category, Country, Gender, …)
+-- High Cardinality Dimension: Are dimension with large number of unique values (e.g. product, customer, address, …)
+
+-- Total Orders By Customer
+SELECT
+    c.customer_key,
+    c.customer_name,
+    COUNT(DISTINCT f.order_number) AS total_orders
+FROM gold.fact_sales f
+LEFT JOIN gold.dim_customers c
+    ON c.customer_key = f.customer_key
+GROUP BY
+    c.customer_key,
+    c.customer_name
+ORDER BY
+    total_orders DESC;
+
+
+-- Total Orders By Customer
+SELECT
+    c.customer_key,
+    c.first_name,
+    c.last_name,
+    COUNT(DISTINCT s.order_number) AS total_orders
+FROM gold.fact_sales s
+LEFT JOIN gold.dim_customers c
+ON s.customer_key = c.customer_key
+GROUP BY
+    c.customer_key,
+    c.first_name,
+    c.last_name
+ORDER BY total_orders DESC;
+
+---------------------------------------------------------
+                 -- RANKING ANALYSIS
+---------------------------------------------------------
+
+-- Which 5 products generate the highest revenue? (Top 5 best performers in our business)
+SELECT TOP 5
+    p.product_name,
+    SUM(f.sales_amount) AS total_revenue
+FROM gold.fact_sales f
+LEFT JOIN gold.dim_products p
+ON p.product_key = f.product_key
+GROUP BY p.product_name
+ORDER BY total_revenue DESC;
+
+
+-- What are the 5 worst performing products in terms of sales (Top 5 worst performers in our business)
+SELECT TOP 5
+    p.product_name,
+    SUM(f.sales_amount) AS total_revenue
+FROM gold.fact_sales f
+LEFT JOIN gold.dim_products p
+ON p.product_key = f.product_key
+GROUP BY p.product_name
+ORDER BY total_revenue;
+
+
+-- Which 5 products generate the highest revenue?
+SELECT TOP 5
+    p.subcategory,
+    SUM(f.sales_amount) AS total_revenue
+FROM gold.fact_sales f
+LEFT JOIN gold.dim_products p
+ON p.product_key = f.product_key
+GROUP BY p.subcategory
+ORDER BY total_revenue DESC;
+
+
+-- Window functions: Fore more flexible and complex quaries with extra details
+-- Rank products that generate the highest revenues
+SELECT 
+    p.product_name,
+    SUM(f.sales_amount) AS total_revenue,
+    ROW_NUMBER() OVER(ORDER BY SUM(f.sales_amount) DESC) AS rank_products
+FROM gold.fact_sales f
+LEFT JOIN gold.dim_products p
+ON p.product_key = f.product_key
+GROUP BY p.product_name;
+
+
+-- Rank top 5 products that generate the highest revenues
+SELECT *
+FROM(
+    SELECT 
+        p.product_name,
+        SUM(f.sales_amount) AS total_revenue,
+        ROW_NUMBER() OVER(ORDER BY SUM(f.sales_amount) DESC) AS rank_products
+    FROM gold.fact_sales f
+    LEFT JOIN gold.dim_products p
+    ON p.product_key = f.product_key
+    GROUP BY p.product_name
+)t WHERE rank_products <= 5;
+
+
+-- Find the top 10 customers who have generated the highest revenue
+SELECT TOP 10
+    c.customer_key,
+    c.first_name,
+    c.last_name,
+    SUM(f.sales_amount) AS total_revenue
+FROM gold.fact_sales f
+LEFT JOIN gold.dim_customers c
+ON c.customer_key = f.customer_key
+GROUP BY
+    c.customer_key,
+    c.first_name,
+    c.last_name
+ORDER BY total_revenue DESC;
+
+
+-- The 3 customers with the fewest orders placed
+SELECT TOP 3
+    c.customer_key,
+    c.first_name,
+    c.last_name,
+    COUNT(DISTINCT f.order_number) AS total_orders
+FROM gold.fact_sales f
+LEFT JOIN gold.dim_customers c
+ON c.customer_key = f.customer_key
+GROUP BY
+    c.customer_key,
+    c.first_name,
+    c.last_name
+ORDER BY total_orders;
+
+
+
+
+
+
