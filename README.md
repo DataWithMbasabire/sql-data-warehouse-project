@@ -24,43 +24,32 @@ The data warehouse follows a three-layer Medallion Architecture: **Bronze** → 
 ## Technologies Used
 
 - **Microsoft SQL Server** – Database management and data warehouse implementation.
-
 - **T-SQL** – Data transformation, stored procedures, and analytical views.
-
 - **SQL Server Management Studio (SSMS)** – Database development and execution.
-
 - **ETL Development** – Extract, Transform, and Load processes.
-
 - **Data Modeling** – Medallion Architecture and Star Schema.
-
 - **Window Functions** – Data deduplication, ranking, and date calculations.
-
 - **SQL Joins** – Integration of CRM and ERP datasets.
 
 ## Project Workflow
 
 To execute the data warehouse pipeline:
 
-**1. Create the database**: Create the SQL Server database for the data warehouse.
-
-**2. Create schemas and tables**: Execute the Bronze and Silver DDL scripts.
-
-**3. Load source data**: Import CRM and ERP datasets into the Bronze layer.
-
-**4. Execute Silver ETL**: Run the Silver stored procedure to cleanse and transform the raw datasets.
-
-**5. Create Gold views**: Execute the Gold DDL script to generate analytical dimension and fact views.
-
-**6. Perform data analysis**: Query the Gold views to generate business insights and support reporting.
+- **Create the database**: Create the SQL Server database for the data warehouse.
+- **Create schemas and tables**: Execute the Bronze and Silver DDL scripts.
+- **Load source data**: Import CRM and ERP datasets into the Bronze layer.
+- **Execute Silver ETL**: Run the Silver stored procedure to cleanse and transform the raw datasets.
+- **Create Gold views**: Execute the Gold DDL script to generate analytical dimension and fact views.
+- **Perform data analysis**: Query the Gold views to generate business insights and support reporting.
 
 ## Project Outcomes
 
 The resulting data warehouse provides:
-1. A centralized and integrated view of customer, product, and sales information.
-2. Improved data consistency through standardization and cleansing.
-3. Better analytical accessibility through dimensional modeling.
-4. A foundation for business intelligence dashboards and reporting.
-5. Reusable SQL-based ETL processes.
+- A centralized and integrated view of customer, product, and sales information.
+- Improved data consistency through standardization and cleansing.
+- Better analytical accessibility through dimensional modeling.
+- A foundation for business intelligence dashboards and reporting.
+- Reusable SQL-based ETL processes.
 
 
 
