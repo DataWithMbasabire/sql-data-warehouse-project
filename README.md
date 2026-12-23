@@ -18,27 +18,40 @@ that supports data consolidation, reporting, business intelligence, and data-dri
 The data warehouse follows a three-layer Medallion Architecture: **Bronze** → **Silver** → **Gold**
 
 **Bronze Layer**: Stores source data from CRM and ERP systems with minimal transformation.
+
 **Silver Layer**: Data cleansing, remove duplicates, standardization, validation, and transformation.
+
 **Gold Layer**: Creates dimension and fact views following a Star Schema for reporting and analytics.
 
 ## Technologies Used
 
 **Microsoft SQL Server** – Database management and data warehouse implementation.
+
 **T-SQL** – Data transformation, stored procedures, and analytical views.
+
 **SQL Server Management Studio (SSMS)** – Database development and execution.
+
 **ETL Development** – Extract, Transform, and Load processes.
+
 **Data Modeling** – Medallion Architecture and Star Schema.
+
 **Window Functions** – Data deduplication, ranking, and date calculations.
+
 **SQL Joins** – Integration of CRM and ERP datasets.
 
 ## Project Workflow
 
 To execute the data warehouse pipeline:
 **1. Create the database**: Create the SQL Server database for the data warehouse.
+
 **2. Create schemas and tables**: Execute the Bronze and Silver DDL scripts.
+
 **3. Load source data**: Import CRM and ERP datasets into the Bronze layer.
+
 **4. Execute Silver ETL**: Run the Silver stored procedure to cleanse and transform the raw datasets.
+
 **5. Create Gold views**: Execute the Gold DDL script to generate analytical dimension and fact views.
+
 **6. Perform data analysis**: Query the Gold views to generate business insights and support reporting.
 
 ## Project Outcomes
