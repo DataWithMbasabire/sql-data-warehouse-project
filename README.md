@@ -12,11 +12,8 @@ from Customer Relationship Management (CRM) and Enterprise Resource Planning (ER
 
 The project implements ETL (Extract, Transform, Load) processes and develops a Star Schema consisting of customer and product dimensions and a sales fact view.
 
-## Project Requirements
+## Project Objective
 
-### Building Modern Data Warehouse (Data Engineering)
-
-#### Objective
 The primary objective is to use SQL Server to transform raw operational data into a structured, reliable, and analytics-ready modern data warehouse 
 that supports data consolidation, reporting, business intelligence, and data-driven decision-making.
 
@@ -31,11 +28,17 @@ The data warehouse follows a three-layer Medallion Architecture: **Bronze** → 
 ## Technologies Used
 
 **Microsoft SQL Server** – Database management and data warehouse implementation.
+
 **T-SQL** – Data transformation, stored procedures, and analytical views.
+
 **SQL Server Management Studio (SSMS)** – Database development and execution.
+
 **ETL Development** – Extract, Transform, and Load processes.
+
 **Data Modeling** – Medallion Architecture and Star Schema.
+
 **Window Functions** – Data deduplication, ranking, and date calculations.
+
 **SQL Joins** – Integration of CRM and ERP datasets.
 
 ## Project Workflow
