@@ -17,27 +17,25 @@ that supports data consolidation, reporting, business intelligence, and data-dri
 
 The data warehouse follows a three-layer Medallion Architecture: **Bronze** → **Silver** → **Gold**
 
-**Bronze Layer**: Stores source data from CRM and ERP systems with minimal transformation.
-
-**Silver Layer**: Data cleansing, remove duplicates, standardization, validation, and transformation.
-
-**Gold Layer**: Creates dimension and fact views following a Star Schema for reporting and analytics.
+- **Bronze Layer**: Stores source data from CRM and ERP systems with minimal transformation.
+- **Silver Layer**: Data cleansing, remove duplicates, standardization, validation, and transformation.
+- **Gold Layer**: Creates dimension and fact views following a Star Schema for reporting and analytics.
 
 ## Technologies Used
 
-**Microsoft SQL Server** – Database management and data warehouse implementation.
+- **Microsoft SQL Server** – Database management and data warehouse implementation.
 
-**T-SQL** – Data transformation, stored procedures, and analytical views.
+- **T-SQL** – Data transformation, stored procedures, and analytical views.
 
-**SQL Server Management Studio (SSMS)** – Database development and execution.
+- **SQL Server Management Studio (SSMS)** – Database development and execution.
 
-**ETL Development** – Extract, Transform, and Load processes.
+- **ETL Development** – Extract, Transform, and Load processes.
 
-**Data Modeling** – Medallion Architecture and Star Schema.
+- **Data Modeling** – Medallion Architecture and Star Schema.
 
-**Window Functions** – Data deduplication, ranking, and date calculations.
+- **Window Functions** – Data deduplication, ranking, and date calculations.
 
-**SQL Joins** – Integration of CRM and ERP datasets.
+- **SQL Joins** – Integration of CRM and ERP datasets.
 
 ## Project Workflow
 
