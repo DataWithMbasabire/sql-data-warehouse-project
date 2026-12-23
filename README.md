@@ -42,6 +42,7 @@ The data warehouse follows a three-layer Medallion Architecture: **Bronze** → 
 ## Project Workflow
 
 To execute the data warehouse pipeline:
+
 **1. Create the database**: Create the SQL Server database for the data warehouse.
 
 **2. Create schemas and tables**: Execute the Bronze and Silver DDL scripts.
