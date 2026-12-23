@@ -1,8 +1,4 @@
-# Data Warehouse and Analytics Project
-
-Welcome to the **Data Warehouse and Analytics Project** repository!  
-This project demonstrates a comprehensive data warehousing and analytics solution, from building a data warehouse to generating 
-actionable insights. Designed as a portfolio project, it highlights industry best practices in data engineering and analytics.
+# Data Warehouse Project: ETL Pipeline & Analytics
 
 ## Project Overview
 
@@ -28,17 +24,11 @@ The data warehouse follows a three-layer Medallion Architecture: **Bronze** → 
 ## Technologies Used
 
 **Microsoft SQL Server** – Database management and data warehouse implementation.
-
 **T-SQL** – Data transformation, stored procedures, and analytical views.
-
 **SQL Server Management Studio (SSMS)** – Database development and execution.
-
 **ETL Development** – Extract, Transform, and Load processes.
-
 **Data Modeling** – Medallion Architecture and Star Schema.
-
 **Window Functions** – Data deduplication, ranking, and date calculations.
-
 **SQL Joins** – Integration of CRM and ERP datasets.
 
 ## Project Workflow
@@ -51,16 +41,14 @@ To execute the data warehouse pipeline:
 **5. Create Gold views**: Execute the Gold DDL script to generate analytical dimension and fact views.
 **6. Perform data analysis**: Query the Gold views to generate business insights and support reporting.
 
-## BI: Analytics & Reporting (Data Analytics)
-
 ## Project Outcomes
 
 The resulting data warehouse provides:
-.A centralized and integrated view of customer, product, and sales information.
-.Improved data consistency through standardization and cleansing.
-.Better analytical accessibility through dimensional modeling.
-.A foundation for business intelligence dashboards and reporting.
-.Reusable SQL-based ETL processes.
+1. A centralized and integrated view of customer, product, and sales information.
+2. Improved data consistency through standardization and cleansing.
+3. Better analytical accessibility through dimensional modeling.
+4. A foundation for business intelligence dashboards and reporting.
+5. Reusable SQL-based ETL processes.
 
 
 
